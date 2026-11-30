@@ -64,7 +64,7 @@ struct sysdiag{
 	float lossPercent=0;
 	
 	uint32_t minLatency=0xFFFFFFFF;
-	uint32_t maxLatency=0;
+	int32_t maxLatency=0;
 	uint32_t avgLatency=0;
 	uint32_t jitter=0;
 	uint32_t lastLatency=0;
@@ -154,7 +154,7 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
       clockOffset=recvTime-incomingData.sendTime;
       firstPacket=false;
     }
-    uint32_t latency=recvTime-incomingData.sendTime-clockOffset;
+    int32_t latency=recvTime-incomingData.sendTime-clockOffset;
     if(diag.receivedPackets>0){
       uint32_t expectedId=diag.lastPacketId+1;
       if(incomingData.packetId>expectedId){
