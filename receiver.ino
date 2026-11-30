@@ -150,9 +150,13 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
   if(len==sizeof(incomingData)){
     memcpy(&incomingData, incomingDataPtr,sizeof(incomingData));
     uint32_t recvTime=micros();
+    int32_t rec_diff=int32_t(recvTime-incomingData.sendTime);
     if(firstPacket==true){
-      clockOffset=recvTime-incomingData.sendTime;
+      clockOffset=rec_diff;
       firstPacket=false;
+    }
+    else if (rec_diff<clockOffset){
+      clockOffset=rec_diff;
     }
     int32_t latency=recvTime-incomingData.sendTime-clockOffset;
     if(diag.receivedPackets>0){
@@ -172,7 +176,7 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
       diag.jitter =(latencyDiff+diag.jitter*diag.receivedPackets-2)/(diag.receivedPackets-1);
     }
     diag.lastLatency=latency;
-    if(latency<diag.minLatency && diag.receivedPackets>1){
+    if(latency<diag.minLatency && diag.receivedPackets>7200){
       diag.minLatency=latency;
     }
 
