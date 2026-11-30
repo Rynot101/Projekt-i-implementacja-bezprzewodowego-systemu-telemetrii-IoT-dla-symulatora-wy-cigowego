@@ -155,7 +155,7 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
       clockOffset=rec_diff;
       firstPacket=false;
     }
-    else if (rec_diff<clockOffset){
+    else if (rec_diff<clockOffset && diag.receivedPackets<7200){
       clockOffset=rec_diff;
     }
     int32_t latency=recvTime-incomingData.sendTime-clockOffset;
