@@ -66,7 +66,7 @@ struct sysdiag{
 	uint32_t minLatency=0xFFFFFFFF;
 	int32_t maxLatency=0;
 	uint32_t avgLatency=0;
-	uint32_t jitter=0;
+	double jitter=0;
 	uint32_t lastLatency=0;
 } diag;
 volatile bool newdata=false;
@@ -169,7 +169,7 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
     diag.receivedPackets++;
     diag.lossPercent=((float)diag.lostPackets/(diag.receivedPackets+diag.lostPackets))*100;
     if(diag.receivedPackets>=2){
-      int32_t latencyDiff=(uint32_t)latency-(uint32_t)diag.lastLatency;
+      int32_t latencyDiff=(int32_t)latency-(int32_t)diag.lastLatency;
       if (latencyDiff<0){
         latencyDiff=-latencyDiff;
       }
