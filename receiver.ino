@@ -65,7 +65,7 @@ struct sysdiag{
 	
 	uint32_t minLatency=0xFFFFFFFF;
 	int32_t maxLatency=0;
-	int32_t avgLatency=0;
+	double avgLatency=0;
 	double jitter=0;
 	int32_t lastLatency=0;
 } diag;
@@ -287,7 +287,7 @@ void loop() {
     gfx->setCursor(0,80);
     gfx->println("avgLatency");
     gfx->setCursor(0,100); 
-    gfx->println(String(diag.avgLatency));
+    gfx->println(String(int32_t(diag.avgLatency)));
     gfx->setCursor(0,120);
     gfx->println("maxLatency");
     gfx->setCursor(0,140); 
