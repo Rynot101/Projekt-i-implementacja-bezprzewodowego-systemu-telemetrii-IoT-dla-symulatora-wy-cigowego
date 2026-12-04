@@ -173,7 +173,7 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
       if (latencyDiff<0){
         latencyDiff=-latencyDiff;
       }
-      diag.jitter =(latencyDiff+diag.jitter*diag.receivedPackets-2)/(diag.receivedPackets-1);
+      diag.jitter =(latencyDiff+diag.jitter*(diag.receivedPackets-2))/(diag.receivedPackets-1);
     }
     diag.lastLatency=latency;
     if(latency<diag.minLatency && diag.receivedPackets>7200){
