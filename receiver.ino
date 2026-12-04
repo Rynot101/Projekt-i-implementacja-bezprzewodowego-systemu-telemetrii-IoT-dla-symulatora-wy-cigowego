@@ -183,8 +183,10 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
     if(latency>diag.maxLatency){
       diag.maxLatency=latency;
       }
-    //dodać avg latency
-    diag.avgLatency=(latency+diag.avgLatency*(diag.receivedPackets-1))/(diag.receivedPackets);
+    if (latency < 0) {
+    latency = 0;
+    }
+    diag.avgLatency=(double(latency)+diag.avgLatency*double(diag.receivedPackets-1))/double(diag.receivedPackets);
     newdata=true;
   }
 }
