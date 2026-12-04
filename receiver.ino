@@ -65,9 +65,9 @@ struct sysdiag{
 	
 	uint32_t minLatency=0xFFFFFFFF;
 	int32_t maxLatency=0;
-	uint32_t avgLatency=0;
+	int32_t avgLatency=0;
 	double jitter=0;
-	uint32_t lastLatency=0;
+	int32_t lastLatency=0;
 } diag;
 volatile bool newdata=false;
 bool firstPacket=true;
