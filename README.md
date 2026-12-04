@@ -9,3 +9,7 @@ transmitter.ino - kod nadajnika pod m5stack cardputer
 
 biblioteki:
 pyaccsharedmemory - https://pypi.org/project/pyaccsharedmemory/
+Adafruit_NeoPixel
+Arduino_GFX_Library
+M5Cardputer
+esp_now
