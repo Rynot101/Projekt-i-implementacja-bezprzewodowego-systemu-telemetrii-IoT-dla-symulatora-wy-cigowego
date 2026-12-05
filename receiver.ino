@@ -159,6 +159,10 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
       clockOffset=rec_diff;
     }
     int32_t latency=recvTime-incomingData.sendTime-clockOffset;
+    if (latency < 0) {
+      clockOffset=latency;
+      latency = 0;
+    }
     if(diag.receivedPackets>0){
       uint32_t expectedId=diag.lastPacketId+1;
       if(incomingData.packetId>expectedId){
@@ -183,9 +187,6 @@ void onDataRecv(const esp_now_recv_info_t *info,const uint8_t *incomingDataPtr,i
     if(latency>diag.maxLatency){
       diag.maxLatency=latency;
       }
-    if (latency < 0) {
-    latency = 0;
-    }
     diag.avgLatency=(double(latency)+diag.avgLatency*double(diag.receivedPackets-1))/double(diag.receivedPackets);
     newdata=true;
   }
